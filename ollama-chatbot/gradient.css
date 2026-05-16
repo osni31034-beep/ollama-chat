@@ -1,0 +1,11 @@
+/* Gradiente roxo no topo */
+.gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50vh;
+  background: linear-gradient(180deg, rgba(72, 0, 89, 0.95) 0%, rgba(90, 20, 130, 0.78) 20%, rgba(120, 40, 180, 0.5) 45%, rgba(138, 43, 226, 0.25) 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}

@@ -1,0 +1,29 @@
+#typing-indicator {
+  display: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid #666;
+  box-shadow: 0 0 5px #666;
+  width: fit-content;
+  margin: 10px 0;
+}
+
+#typing-indicator .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8a2be2;
+  margin: 0 3px;
+  animation: bounce 1.4s ease-in-out infinite;
+}
+
+#typing-indicator .dot:nth-child(1) { animation-delay: 0s; }
+#typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; }
+#typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
