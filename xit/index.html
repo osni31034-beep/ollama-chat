@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Ghost Aim - Painel de Ferramentas Free Fire</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* NEON PURPLE VARIABLES */
+  :root {
+    --purple-primary: #a855f7;
+    --purple-neon: #c084fc;
+    --purple-dark: #7c3aed;
+    --purple-glow: #d946ef;
+    --purple-light: #e9d5ff;
+  }
+
+  /* NEON TEXT GLOW */
+  .neon-text {
+    color: var(--purple-neon);
+    text-shadow: 0 0 8px rgba(192, 132, 252, 0.6), 0 0 20px rgba(168, 85, 247, 0.4), 0 0 40px rgba(168, 85, 247, 0.2);
+  }
+
+  /* NEON BUTTON */
+  .neon-btn {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 20px auto;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 50%, #c084fc 100%);
+    color: #fff;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 50px rgba(168, 85, 247, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    animation: btnPulse 2.5s ease-in-out infinite;
+  }
+
+  .neon-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.7), 0 0 30px rgba(168, 85, 247, 0.4);
+  }
+
+  @keyframes btnPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 50px rgba(168, 85, 247, 0.25); }
+    50% { box-shadow: 0 0 30px rgba(168, 85, 247, 0.7), 0 0 70px rgba(168, 85, 247, 0.4); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .section-animate {
+    animation: fadeInUp 0.7s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* ============ HERO SECTION ============ */
+  .hero {
+    padding: 30px 20px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ============ TOP MARQUEE BANNER ============ */
+  .top-banner {
+    width: 100%;
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c084fc 100%);
+    overflow: hidden;
+    padding: 10px 0;
+    z-index: 200;
+    box-shadow: 0 4px 24px rgba(168, 85, 247, 0.5);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 14s linear infinite;
+  }
+
+  .marquee-text {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  }
+
+  @keyframes marqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand {
+    font-size: 2.4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    background: linear-gradient(180deg, #fff 0%, #c084fc 50%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .brand-logo {
+    width: 180px;
+    max-width: 75%;
+    margin: 0 auto 10px;
+    display: block;
+    filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.6)) drop-shadow(0 0 48px rgba(192, 132, 252, 0.3));
+  }
+
+  .vsl-img {
+    width: 90%;
+    max-width: 340px;
+    margin: 22px auto 34px;
+    display: block;
+    border-radius: 16px;
+    border: 2px solid rgba(168, 85, 247, 0.35);
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.35), 0 0 60px rgba(168, 85, 247, 0.15);
+    animation: vslGlow 2.8s ease-in-out infinite;
+  }
+
+  @keyframes vslGlow {
+    0%, 100% { box-shadow: 0 0 24px rgba(168, 85, 247, 0.35), 0 0 60px rgba(168, 85, 247, 0.15); }
+    50%      { box-shadow: 0 0 34px rgba(168, 85, 247, 0.55), 0 0 80px rgba(192, 132, 252, 0.3); }
+  }
+
+  .hero-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-title span {
+    color: var(--purple-neon);
+    text-shadow: 0 0 6px rgba(192, 132, 252, 0.5);
+  }
+
+  .hero-subtitle {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .hero-subtitle strong {
+    color: var(--purple-neon);
+  }
+
+  /* ============ WHO IS FOR SECTION ============ */
+  .section {
+    padding: 30px 20px;
+    position: relative;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.4), transparent);
+    margin: 0 20px;
+  }
+
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .who-for {
+    text-align: center;
+  }
+
+  .who-item {
+    margin-bottom: 20px;
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .who-img {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 12px;
+    display: block;
+    border-radius: 16px;
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+  }
+
+  .who-text {
+    font-size: 0.95rem;
+    color: #ddd;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .who-text .highlight {
+    color: var(--purple-neon);
+    text-shadow: 0 0 6px rgba(192, 132, 252, 0.5);
+  }
+
+  .who-final {
+    font-size: 1rem;
+    color: var(--purple-neon);
+    font-weight: 700;
+    text-align: center;
+    margin-top: 10px;
+    text-shadow: 0 0 8px rgba(192, 132, 252, 0.5);
+  }
+
+  /* ============ DEPOIMENTOS / PROOF ============ */
+  .proof-section {
+    background: linear-gradient(180deg, #000 0%, #0d0417 50%, #000 100%);
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .proof-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .proof-sub {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 20px;
+  }
+
+  .proof-imgs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .proof-img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1.5px solid rgba(168, 85, 247, 0.25);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+  }
+
+  /* ============ LOGO SECTION ============ */
+  .logo-section {
+    text-align: center;
+    padding: 30px 20px 20px;
+    position: relative;
+  }
+
+  .logo-section::before,
+  .logo-section::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.5));
+  }
+
+  .logo-section::before { top: 0; }
+  .logo-section::after { bottom: 0; }
+
+  .logo-img {
+    width: 180px;
+    max-width: 60%;
+    margin: 0 auto;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.5));
+  }
+
+  /* ============ OFFER / PACK SECTION ============ */
+  .offer-section {
+    padding: 30px 20px;
+    background: linear-gradient(180deg, #000 0%, #0a0213 100%);
+    position: relative;
+  }
+
+  .offer-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  }
+
+  .offer-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .offer-title span {
+    color: var(--purple-neon);
+    text-shadow: 0 0 8px rgba(192, 132, 252, 0.5);
+  }
+
+  .offer-subtitle {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 20px;
+  }
+
+  .pack-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1.5px solid rgba(168, 85, 247, 0.2);
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(4px);
+  }
+
+  .pack-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--purple-neon);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .pack-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .pack-list li {
+    font-size: 0.85rem;
+    color: #ddd;
+    padding: 6px 0;
+    padding-left: 24px;
+    position: relative;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.08);
+  }
+
+  .pack-list li:last-child {
+    border-bottom: none;
+  }
+
+  .pack-list li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: var(--purple-neon);
+    font-size: 0.65rem;
+    top: 8px;
+    text-shadow: 0 0 4px rgba(168, 85, 247, 0.5);
+  }
+
+  .bonus-list li::before {
+    content: '🎁';
+    font-size: 0.7rem;
+    top: 6px;
+  }
+
+  /* PRICE */
+  .price-box {
+    text-align: center;
+    padding: 24px 16px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(124, 58, 237, 0.08));
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    border-radius: 20px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.8), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .price-old {
+    font-size: 0.9rem;
+    color: #888;
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .price-value {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+    letter-spacing: -1px;
+  }
+
+  .price-currency {
+    font-size: 1.1rem;
+    vertical-align: super;
+    color: var(--purple-neon);
+  }
+
+  /* ============ STEPS SECTION ============ */
+  .steps-section {
+    padding: 30px 20px;
+    background: #000;
+  }
+
+  .steps-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .steps-title span {
+    color: var(--purple-neon);
+  }
+
+  .steps-subtitle {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 24px;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1.5px solid rgba(168, 85, 247, 0.15);
+    border-radius: 16px;
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  .step:nth-child(2) { animation-delay: 0.15s; }
+  .step:nth-child(3) { animation-delay: 0.3s; }
+
+  .step-num {
+    min-width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  }
+
+  .step-text {
+    font-size: 0.88rem;
+    color: #ddd;
+    line-height: 1.5;
+  }
+
+  .step-text strong {
+    color: #fff;
+  }
+
+  /* ============ GUARANTEE SECTION ============ */
+  .guarantee-section {
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .guarantee-box {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.06), rgba(124, 58, 237, 0.06));
+    border: 1.5px solid rgba(168, 85, 247, 0.3);
+    border-radius: 18px;
+    padding: 22px 18px;
+    position: relative;
+  }
+
+  .guarantee-days {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--purple-neon);
+    text-shadow: 0 0 20px rgba(192, 132, 252, 0.5);
+    line-height: 1;
+  }
+
+  .guarantee-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .guarantee-text {
+    font-size: 0.85rem;
+    color: #bbb;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* ============ FAQ SECTION ============ */
+  .faq-section {
+    padding: 30px 20px 40px;
+    background: #000;
+  }
+
+  .faq-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .faq-item {
+    margin-bottom: 14px;
+    border: 1.5px solid rgba(168, 85, 247, 0.15);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .faq-question {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(168, 85, 247, 0.03);
+    user-select: none;
+  }
+
+  .faq-question .q-icon {
+    color: var(--purple-neon);
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .faq-answer {
+    padding: 0 16px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    font-size: 0.85rem;
+    color: #bbb;
+    line-height: 1.6;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 200px;
+    padding: 14px 16px;
+  }
+
+  .faq-item.active .q-icon {
+    transform: rotate(45deg);
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(168, 85, 247, 0.1);
+    background: #000;
+  }
+
+  .footer p {
+    font-size: 0.7rem;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ============ UTILITY ============ */
+  .text-purple {
+    color: var(--purple-neon);
+    text-shadow: 0 0 6px rgba(192, 132, 252, 0.4);
+  }
+
+  .text-center { text-align: center; }
+
+  /* Responsive tweaks */
+  @media (max-width: 480px) {
+    .price-value { font-size: 2rem; }
+  }
+
+  @media (min-width: 481px) {
+    body { border-left: 1px solid #111; border-right: 1px solid #111; }
+  }
+</style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1700326924451635');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1700326924451635&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- ========== TOP MARQUEE BANNER ========== -->
+<div class="top-banner">
+  <div class="marquee-track">
+    <span class="marquee-text">Oferta especial apenas hoje. ✰ Melhor painel do cenário ✰ Garantia de 7 dias ✰ Oferta especial apenas hoje. ✰ Melhor painel do cenário ✰ Garantia de 7 dias ✰</span>
+    <span class="marquee-text" aria-hidden="true">Oferta especial apenas hoje. ✰ Melhor painel do cenário ✰ Garantia de 7 dias ✰ Oferta especial apenas hoje. ✰ Melhor painel do cenário ✰ Garantia de 7 dias ✰</span>
+  </div>
+</div>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="hero">
+  <div class="hero-content">
+    <img src="logo1.png" alt="Ghost Aim" class="brand-logo">
+    <video src="vsl.mp4" poster="capa.png" alt="VSL" class="vsl-img" playsinline controls preload="metadata"></video>
+    <h1 class="hero-title">
+      Painel de ferramentas da <span>Ghost Aim</span> que transformou a gameplay de <span>+ 200.000</span> players
+    </h1>
+    <p class="hero-subtitle">
+      faça o download do melhor e mais completo painel de ferramentas <strong>(Regedit)</strong> para seu <strong>Free Fire</strong>
+    </p>
+    <a href="javascript:void(0);" class="neon-btn" onclick="const el=document.getElementById('preco');const y=el.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo({top:y,behavior:'smooth'});">QUERO MEU ACESSO</a>
+  </div>
+</section>
+
+<!-- ========== WHO IS FOR ========== -->
+<div class="section-divider"></div>
+<section class="section who-for">
+  <p class="section-title">O painel é <span class="neon-text">para você</span> que:</p>
+
+  <div class="who-item">
+    <img src="ff1.png" alt="FF1" class="who-img" loading="lazy">
+    <p class="who-text">
+      Não aceita perder <span class="neon-text">X1</span> para seus inimigos e tem dificuldade de ganhar partidas no geral
+    </p>
+  </div>
+
+  <div class="who-item">
+    <img src="ff2.png" alt="FF2" class="who-img" loading="lazy">
+    <p class="who-text who-final">
+      Se sua resposta for <span class="neon-text">sim</span> para alguma dessas perguntas, o painel é para você
+    </p>
+  </div>
+</section>
+
+<!-- ========== PROOF / DEPOIMENTOS ========== -->
+<div class="section-divider"></div>
+<section class="proof-section">
+  <h2 class="proof-title">Os players normais agradecem à <span class="neon-text">Ghost Aim</span> todos os dias por:</h2>
+  <p class="proof-sub">Veja o que o nosso painel proporciona:</p>
+  <div class="proof-imgs">
+    <img src="dp1.png" alt="Depoimento 1" class="proof-img" loading="lazy">
+    <img src="dp2.png" alt="Depoimento 2" class="proof-img" loading="lazy">
+    <img src="dp3.png" alt="Depoimento 3" class="proof-img" loading="lazy">
+  </div>
+</section>
+
+<!-- ========== OFFER SECTION ========== -->
+<div class="section-divider"></div>
+<section class="offer-section">
+  <div class="text-center">
+    <span class="offer-badge">🔥 Aproveite essa oferta 🔥</span>
+    <img src="logo1.png" alt="Ghost Aim Logo" class="logo-img" style="margin:14px auto 22px;">
+    <h2 class="offer-title" id="preco">Conteúdo do <span>Pack Premium</span></h2>
+    <p class="offer-subtitle">Tudo o que você precisa para dominar o Free Fire</p>
+  </div>
+
+  <div class="pack-box">
+    <p class="pack-label">✨ Conteúdo Principal</p>
+    <ul class="pack-list">
+      <li>15 Sensis dos Pro-Players e Famosos (baixas, médias e altas)</li>
+      <li>Otimização Avançada (FPS BOOSTER)</li>
+      <li>Arquivo 360+ FPS</li>
+      <li>Método Jump-Shot</li>
+      <li>Método Walk-Shot</li>
+      <li>Método Satis</li>
+      <li>Método da 2X</li>
+      <li>Método 100% CAPA</li>
+      <li>Funções EXTERNAL Avançadas</li>
+      <li>Os HUDs dos Pro-Players</li>
+      <li>Botão De Tiro Perfeito</li>
+      <li>Opções Secretas VIP</li>
+      <li>Pack de Sensi VIP Sem DPI</li>
+    </ul>
+  </div>
+
+  <div class="pack-box">
+    <p class="pack-label">🎁 Bônus Exclusivos</p>
+    <ul class="pack-list bonus-list">
+      <li>BÔNUS: MÉTODO GELO INSTAPLAYER</li>
+      <li>BÔNUS: EDIT PRO (COMO EDITAR SEUS HIGHLIGHTS)</li>
+      <li>BÔNUS: K/D BOOSTER</li>
+      <li>BÔNUS: MESTRE EM 24H</li>
+      <li>BÔNUS: SUPER COMBO DE HABILIDADES APELONAS</li>
+    </ul>
+  </div>
+
+  <div class="price-box">
+    <p class="price-old">De: <s>R$ 89,00</s></p>
+    <p class="price-value">
+      <span class="price-currency">R$</span>17<span style="font-size:1.2rem;">,90</span>
+    </p>
+  </div>
+
+  <a href="https://pay.disruptybr.app/c/rBH?of=4aV" class="neon-btn" onclick="fbq('track', 'Purchase', {value: 17.90, currency: 'BRL'});">QUERO O PACK PREMIUM</a>
+</section>
+
+<!-- ========== STEPS SECTION ========== -->
+<div class="section-divider"></div>
+<section class="steps-section">
+  <h2 class="steps-title">MANO, EXPLICA COMO BAIXA E CONFIGURA O PAINEL DA <span class="neon-text">GHOST AIM</span> EM 3 PASSOS?</h2>
+  <p class="steps-subtitle">É super simples e rápido!</p>
+
+  <div class="step">
+    <div class="step-num">1º</div>
+    <p class="step-text"><strong>Adquira sua licença</strong> e receba os dados de acesso instantaneamente em seu e-mail logo após a confirmação.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2º</div>
+    <p class="step-text"><strong>Faça o download</strong> do nosso instalador e siga o vídeo passo a passo rápido ensinando a configurar tudo.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3º</div>
+    <p class="step-text">Abra o <strong>Free Fire</strong> com o painel ativo em segundo plano e sinta o auxílio de mira e sensibilidade perfeita!</p>
+  </div>
+</section>
+
+<!-- ========== GUARANTEE ========== -->
+<div class="section-divider"></div>
+<section class="guarantee-section">
+  <div class="guarantee-box">
+    <div class="guarantee-days">7 DIAS</div>
+    <div class="guarantee-label">Garantia Incondicional</div>
+    <p class="guarantee-text">
+      Se não gostar ou se tiver qualquer problema, devolvemos <strong class="text-purple">100% do seu dinheiro</strong> imediatamente.
+    </p>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<div class="section-divider"></div>
+<footer class="footer">
+  <p>Ghost Aim — Painel de Ferramentas para Free Fire.<br>Todos os direitos reservados.<br>Este site não é afiliado à Garena.</p>
+</footer>
+
+<script>
+  if (window.location.hash) {
+    history.replaceState(null, null, ' ');
+  }
+  window.scrollTo(0, 0);
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+
+  // Reveal sections on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.section-animate').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+
+  // Animate .who-item on scroll
+  document.querySelectorAll('.who-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+    el.addEventListener('animationstart', () => { el.style.opacity = '1'; });
+  });
+
+  document.querySelectorAll('.step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+    el.addEventListener('animationstart', () => { el.style.opacity = '1'; });
+  });
+
+  // Sticky scroll-triggered CTA removido
+</script>
+
+</body>
+</html>
